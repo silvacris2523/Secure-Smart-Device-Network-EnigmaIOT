@@ -19,6 +19,7 @@ public:
     static uint32_t random ();
 
     void getDH1 ();
+	bool getDH2 (uint8_t* remotePubKey);
 
     byte* getPrivDHKey () {
         return privateDHKey;
@@ -27,6 +28,8 @@ public:
     byte* getPubDHKey () {
         return publicDHKey;
     }
+
+
 protected:
     byte privateDHKey[KEY_LENGTH];
     byte publicDHKey[KEY_LENGTH];

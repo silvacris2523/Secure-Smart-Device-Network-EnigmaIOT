@@ -4,12 +4,14 @@
 
 #include "helperFunctions.h"
 
+#ifdef DEBUG_ESP_PORT
 void printHexBuffer (byte *buffer, uint16_t len) {
     for (int i = 0; i < len; i++) {
         Serial.printf ("%02X ", buffer[i]);
     }
     Serial.println ();
 }
+#endif
 
 void initWiFi () {
 	WiFi.persistent (false);
@@ -17,6 +19,5 @@ void initWiFi () {
 	WiFi.softAP ("ESPNOW", nullptr, 3);
 	WiFi.softAPdisconnect (false);
 
-	Serial.print ("MAC address of this node is ");
-	Serial.println (WiFi.softAPmacAddress ());
+    DEBUG_MSG ("MAC address of this node is %s\n", WiFi.softAPmacAddress ().c_str());
 }

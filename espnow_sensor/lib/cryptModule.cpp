@@ -15,11 +15,27 @@ uint32_t CryptModule::random () {
 
 void CryptModule::getDH1 () {
     Curve25519::dh1 (publicDHKey, privateDHKey);
-    Serial.printf ("[%s] Public key: ", __FUNCTION__);
+    DEBUG_MSG ("Public key: ");
     printHexBuffer (publicDHKey, KEY_LENGTH);
 
-    Serial.printf ("[%s] Private key: ", __FUNCTION__);
+    DEBUG_MSG ("Private key: ");
     printHexBuffer (privateDHKey, KEY_LENGTH);
+}
+
+bool CryptModule::getDH2 (uint8_t* remotePubKey) {
+    DEBUG_MSG ("Remote public key: ");
+	printHexBuffer (remotePubKey, KEY_LENGTH);
+	
+	if (!Curve25519::dh2 (remotePubKey, privateDHKey)) {
+		return false;
+	}
+	
+    DEBUG_MSG ("Remote public key: ");
+	printHexBuffer (remotePubKey, KEY_LENGTH);
+    DEBUG_MSG ("Private key: ");
+	printHexBuffer (privateDHKey, KEY_LENGTH);
+	
+	return true;
 }
 
 CryptModule Crypto;
