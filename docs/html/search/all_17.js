@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['_7efilterclass_478',['~FilterClass',['../classFilterClass.html#a5706c0daaecd8f616630dc9aac4eb619',1,'FilterClass']]]
+  ['xof_2ecpp_2ed',['XOF.cpp.d',['../XOF_8cpp_8d.html',1,'']]],
+  ['xts_2ecpp_2ed',['XTS.cpp.d',['../XTS_8cpp_8d.html',1,'']]]
 ];
