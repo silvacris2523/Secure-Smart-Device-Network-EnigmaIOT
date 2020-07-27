@@ -102,7 +102,7 @@ void setup () {
 	Serial.println ();
 #endif
 
-	controller = (EnigmaIOTjsonController*)new BasicController (); // Use your class name here
+	controller = (EnigmaIOTjsonController*)new CONTROLLER_CLASS_NAME (); // Use your class name here
 
 	EnigmaIOTNode.setLed (BLUE_LED); // Set communication LED
 	EnigmaIOTNode.setResetPin (RESET_PIN); // Set reset pin

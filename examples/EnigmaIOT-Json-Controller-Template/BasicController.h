@@ -16,12 +16,13 @@
 #endif
 
 #include <EnigmaIOTjsonController.h>
+#define CONTROLLER_CLASS_NAME BasicController
 
 // --------------------------------------------------
 // You may define data structures and constants here
 // --------------------------------------------------
 
-class BasicController : EnigmaIOTjsonController {
+class CONTROLLER_CLASS_NAME : EnigmaIOTjsonController {
 protected:
 	// --------------------------------------------------
 	// add all parameters that your project needs here
@@ -34,7 +35,7 @@ public:
 	
 	void loop ();
 	
-	~BasicController ();
+	~CONTROLLER_CLASS_NAME ();
 
 	/**
 	 * @brief Called when wifi manager starts config portal
